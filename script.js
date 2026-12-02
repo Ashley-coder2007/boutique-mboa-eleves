@@ -123,6 +123,24 @@ function ajouterAuPanier(id) {
   afficherPanier();
 }
 
+// Diminue la quantité d'un produit (le retire s'il ne reste qu'un exemplaire)
+function diminuerQuantite(id) {
+  const ligne = panier.find(function (l) {
+    return l.id === id;
+  });
+
+  if (!ligne) {
+    return;
+  }
+
+  if (ligne.quantite > 1) {
+    ligne.quantite = ligne.quantite - 1;
+    afficherPanier();
+  } else {
+    retirerDuPanier(id);
+  }
+}
+
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
