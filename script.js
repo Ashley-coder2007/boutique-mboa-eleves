@@ -171,10 +171,11 @@ function afficherPanier() {
         <div class="ligne__infos">
           <p class="ligne__nom">${produit.nom}</p>
           <p class="ligne__detail">${ligne.quantite} × ${formaterPrix(produit.prix)}</p>
+          <div class="ligne__quantite">
+            <button class="bouton-qte" type="button" data-moins="${produit.id}" aria-label="Diminuer la quantité">−</button>
+            <span class="ligne__nombre">${ligne.quantite}</span>
+        <button class="bouton-qte" type="button" data-plus="${produit.id}" aria-label="Augmenter la quantité">+</button>
         </div>
-        <div class="ligne__droite">
-          <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
-          <button class="lien" type="button" data-retirer="${produit.id}">Retirer</button>
         </div>
       </li>`;
   });
