@@ -149,6 +149,18 @@ function retirerDuPanier(id) {
   afficherPanier();
 }
 
+// Clic sur « + » ou « − » dans le panier
+listePanier.addEventListener("click", function (evenement) {
+  const boutonPlus = evenement.target.closest("[data-plus]");
+  const boutonMoins = evenement.target.closest("[data-moins]");
+
+  if (boutonPlus) {
+    ajouterAuPanier(Number(boutonPlus.dataset.plus));
+  } else if (boutonMoins) {
+    diminuerQuantite(Number(boutonMoins.dataset.moins));
+  }
+});
+
 // Vide tout le panier
 function viderPanier() {
   panier = [];
